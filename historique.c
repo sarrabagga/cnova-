@@ -9,7 +9,6 @@ int historique_ajouter(Stationnement s)
         historique[nb_histo] = s;
         nb_histo++;
     }
-
     FILE *f = fopen(FICHIER_HISTORIQUE, "w");       
     if (f == NULL) return 0;
     fprintf(f, "%s;%d;%02d/%02d/%04d %02d:%02d;%02d/%02d/%04d %02d:%02d;%ld;%.3f\n",
@@ -20,7 +19,6 @@ int historique_ajouter(Stationnement s)
     fclose(f);
     return 1;
 }
-
 int historique_charger(void)
 {
     FILE *f = fopen(FICHIER_HISTORIQUE, "r");      
