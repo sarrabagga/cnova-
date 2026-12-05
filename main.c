@@ -11,7 +11,6 @@
 #include "couleurs.h"
 int main(void)
 {
-    void afficher_banniere();
     int choix;
     system("");                                       
     init_parking();                                  
