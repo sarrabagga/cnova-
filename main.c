@@ -9,21 +9,17 @@
 #include "abr.h"
 #include "menu.h"
 #include "couleurs.h"
-
 int main(void)
 {
     void afficher_banniere()
     int choix;
-
     system("");                                       
     init_parking();                                  
     int nb = historique_charger();                    
     printf("%d stationnement(s) lu(s) dans %s.\n", nb, FICHIER_HISTORIQUE);
-
     do {
         afficher_menu();
         choix = lire_entier("Votre choix : ", 0, 12);
-
         switch (choix) {
             case 1:  action_entree();             break;
             case 2:  action_sortie();             break;
