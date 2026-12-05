@@ -6,20 +6,16 @@
 int valider_matricule(char *m)
 {
     int i = 0, n1 = 0, n2 = 0;
-
     while (isdigit((unsigned char)m[i])) { i++; n1++; }     
     if (n1 < 1 || n1 > 3) return 0;
-
     if (m[i] != ' ') return 0;
     i++;
     if (m[i] != 'T' || m[i + 1] != 'U' || m[i + 2] != 'N') return 0;   
     i = i + 3;
     if (m[i] != ' ') return 0;
     i++;
-
     while (isdigit((unsigned char)m[i])) { i++; n2++; }     
     if (n2 < 1 || n2 > 4) return 0;
-
     if (m[i] != '\0') return 0;                             
     return 1;
 }
@@ -31,14 +27,12 @@ int comparer_matricule(char *a, char *b)
     if (ga != gb) return ga - gb;
     return da - db;
 }
-
 char *nom_type(int type)
 {
     if (type == VOITURE) return "VOITURE";
     if (type == MOTO) return "MOTO";
     return "CAMION";
 }
-
 char *nom_etat(int etat)
 {
     if (etat == EN_PARKING) return "EN_PARKING";
