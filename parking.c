@@ -20,7 +20,6 @@ void init_parking(void)
     for (int i = MAX_PLACES; i >= 1; i--)
         empiler(&piles[places[i - 1].type], i);
 }
-
 int affecter_place(Vehicule *v, int type, DateHeure maintenant_dh, long attente)
 {
     int num = depiler(&piles[type]);
@@ -80,7 +79,6 @@ void promouvoir(int type_libre)
     if (type_libre == NORMALE && PMR_SUR_PLACE_NORMALE == 1)
         ordre[n++] = HANDICAPE;
     ordre[n++] = type_libre;
-
     DateHeure now = maintenant();
     for (int i = 0; i < n; i++) {
         ElementFile e;
@@ -98,7 +96,6 @@ void promouvoir(int type_libre)
     }
     printf(GRIS "Aucun vehicule en attente pour cette place." RESET "\n");
 }
-
 void sortir_vehicule(char *matricule)
 {
     Vehicule *v = abr_rechercher(racine, matricule);
@@ -119,7 +116,6 @@ void sortir_vehicule(char *matricule)
         printf(ROUGE "Erreur : place introuvable." RESET "\n");
         return;
     }
-
     Stationnement s = en_cours[num - 1];
     s.sortie = maintenant();
     s.montant = calculer_montant(v, duree_minutes(s.entree, s.sortie));
