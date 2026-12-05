@@ -4,7 +4,6 @@
 #include "file_attente.h"
 #include "dateheure.h"
 #include "couleurs.h"
-
 void file_init(File *f)
 {
     f->tete = NULL;
@@ -53,7 +52,6 @@ int retirer_de_file(File *f, char *matricule)
     f->taille--;
     return 1;
 }
-
 void file_vider(File *f)
 {
     ElementFile e;
