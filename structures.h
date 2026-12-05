@@ -77,6 +77,5 @@ extern File files[3];
 extern Stationnement en_cours[MAX_PLACES];  
 extern Stationnement historique[MAX_HISTORIQUE]; 
 extern int nb_histo;                        
-extern long decalage_minutes;              
-
+extern long decalage_minutes;
 #endif
