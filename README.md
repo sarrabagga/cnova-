@@ -1,10 +1,10 @@
-🅿️ Gestion intelligente d'un parking
+- Gestion intelligente d'un parking
 Application console développée en langage C pour gérer un parking intelligent de capacité limitée : véhicules, places, entrées/sorties, file d'attente, tickets, historique et statistiques.
 
-📋 Description
+- Description
 Le programme permet à l'administrateur d'avoir une vision globale de l'occupation du parking et de suivre son fonctionnement au quotidien. Il garantit une utilisation optimale des places, une gestion cohérente des mouvements des véhicules et évite tout dépassement de capacité : quand le parking (ou une catégorie de places) est plein, le véhicule est placé dans une file d'attente et entre automatiquement dès qu'une place se libère.
 
-✨ Fonctionnalités
+- Fonctionnalités
 Modules obligatoires
 Module	Description
 Gestion des véhicules	Enregistrement (matricule, type, électrique, PMR, propriétaire), recherche, liste triée, suppression du registre
@@ -47,14 +47,14 @@ un ticket de sortie avec calcul du montant (tarif horaire selon voiture / moto /
 un historique persistant dans un fichier texte, consultable globalement ou par véhicule ;
 une horloge simulée pour tester les durées et les tarifs sans attendre.
 
-🧱 Structures de données utilisées
+- Structures de données utilisées
 Structure                        	Utilisation                     	Justification
 ABR (arbre binaire de recherche)	Registre des véhicules, trié par matricule	Recherche / insertion / suppression rapides, affichage trié par parcours infixe
 Pile (liste chaînée)	Places libres de chaque type	La place libérée est réutilisée immédiatement (accès O(1))
 File (liste chaînée)	Véhicules en attente, une file par type de place	Respect de l'ordre d'arrivée (premier arrivé, premier servi)
 Tableaux	Places, stationnements en cours, historique	Accès direct par numéro de place
 
-🗂️ Organisation du projet
+- Organisation du projet
 .
 ├── main.c / menu.c / menu.h             # Programme principal et interface (menu, saisies)
 ├── structures.c / structures.h          # Types et variables globales
@@ -70,13 +70,23 @@ Tableaux	Places, stationnements en cours, historique	Accès direct par numéro d
 ├── dateheure.c / dateheure.h            # Date, heure et durées
 └── couleurs.h  
 
-⚙️ Compilation et exécution
+
+
+
+- Compilation et exécution
 Avec Dev-C++
 Fichier → Nouveau → Projet → Console Application, puis choisir Projet C (et non C++).
 Supprimer le main généré, puis Projet → Ajouter au projet et sélectionner tous les fichiers .c et .h.
 Compiler et exécuter avec F11 (Compiler & Exécuter).
 
-🖥️ Utilisation
+Avec GCC (ligne de commande)
+gcc -Wall -o parking *.c
+parking.exe       
+
+
+ 
+ 
+ -Utilisation
 Au lancement, le menu suivant s'affiche :
 ===== GESTION INTELLIGENTE D'UN PARKING =====
  1. Entree d'un vehicule
@@ -101,14 +111,14 @@ Si aucune place du type requis n'est libre, le véhicule rejoint la file d'atten
 À la sortie d'un véhicule, la place libérée est attribuée au premier véhicule en attente.
 Le tarif est calculé par heure entamée (minimum 1 heure), avec un coefficient réduit pour les véhicules handicapés ou électriques.
 
-💾 Fichier d'historique
+- Fichier d'historique
 Chaque stationnement terminé est enregistré (une ligne par stationnement) au format :
 matricule;place;date_entree;date_sortie;attente_min;montant
 123 TUN 4567;5;01/12/2026 08:30;01/12/2026 10:15;0;4.000
 
 Le nom du fichier est défini par FICHIER_HISTORIQUE dans historique.h.
 
-👥 Équipe
+- Équipe
 Nom
 Sarra Bagga
 Malek abene
