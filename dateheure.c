@@ -14,7 +14,6 @@ DateHeure maintenant(void)
     d.minute = lt->tm_min;
     return d;
 }
-
 int bissextile(int annee)
 {
     return (annee % 4 == 0 && annee % 100 != 0) || annee % 400 == 0;
