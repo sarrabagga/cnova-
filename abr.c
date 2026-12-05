@@ -65,13 +65,11 @@ void abr_afficher_infixe(NoeudABR *r)
     afficher_vehicule(&r->v);
     abr_afficher_infixe(r->droit);
 }
-
 int abr_compter(NoeudABR *r)
 {
     if (r == NULL) return 0;
     return 1 + abr_compter(r->gauche) + abr_compter(r->droit);
 }
-
 void abr_liberer(NoeudABR *r)
 {
     if (r == NULL) return;
