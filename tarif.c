@@ -3,7 +3,6 @@
 #include "vehicule.h"
 #include "dateheure.h"
 #include "couleurs.h"
-
 double tarif_horaire(Vehicule *v)
 {
     double t;
@@ -15,7 +14,6 @@ double tarif_horaire(Vehicule *v)
     else if (v->electrique) t = t * COEF_ELECTRIQUE;
     return t;
 }
-
 double calculer_montant(Vehicule *v, long minutes)
 {
     if (minutes < 0) minutes = 0;
@@ -30,7 +28,6 @@ void afficher_ticket(Vehicule *v, Stationnement *s)
     if (duree < 0) duree = 0;
     dh_texte(s->entree, entree);
     dh_texte(s->sortie, sortie);
-
     printf("\n" JAUNE "========== TICKET DE SORTIE ==========" RESET "\n");
     printf("Matricule    : %s\n", v->matricule);
     printf("Type         : %s\n", nom_type(v->type));
