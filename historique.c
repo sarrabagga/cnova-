@@ -11,11 +11,7 @@ int historique_ajouter(Stationnement s)
     }
     FILE *f = fopen(FICHIER_HISTORIQUE, "a");       
     if (f == NULL) return 0;
-    fprintf(f, "%s;%d;%02d/%02d/%04d %02d:%02d;%02d/%02d/%04d %02d:%02d;%ld;%.3f\n",
-            s.matricule, s.numero_place,
-            s.entree.jour, s.entree.mois, s.entree.annee, s.entree.heure, s.entree.minute,
-            s.sortie.jour, s.sortie.mois, s.sortie.annee, s.sortie.heure, s.sortie.minute,
-            s.duree_attente, s.montant);
+    fprintf(f, "%s;%d;%02d/%02d/%04d %02d:%02d;%02d/%02d/%04d %02d:%02d;%ld;%.3f\n",s.matricule, s.numero_place,s.entree.jour, s.entree.mois, s.entree.annee, s.entree.heure, s.entree.minute,s.sortie.jour, s.sortie.mois, s.sortie.annee, s.sortie.heure, s.sortie.minute,s.duree_attente, s.montant);
     fclose(f);
     return 1;
 }
