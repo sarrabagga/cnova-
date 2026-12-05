@@ -1,5 +1,4 @@
 #include "structures.h"
-
 NoeudABR *racine = NULL;
 Place places[MAX_PLACES];
 Pile piles[3];
