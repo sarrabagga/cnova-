@@ -15,5 +15,4 @@ void action_historique_vehicule(void);
 void action_annuler_attente(void);
 void action_supprimer_registre(void);
 void action_horloge(void);
-
 #endif
