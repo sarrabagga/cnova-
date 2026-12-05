@@ -1,12 +1,10 @@
 #include <stdlib.h>
 #include "pile.h"
-
 void pile_init(Pile *p)
 {
     p->sommet = NULL;
     p->taille = 0;
 }
-
 int empiler(Pile *p, int numero)
 {
     NoeudPile *n = malloc(sizeof(NoeudPile));
@@ -17,8 +15,6 @@ int empiler(Pile *p, int numero)
     p->taille++;
     return 1;
 }
-
-
 int depiler(Pile *p)
 {
     if (p->sommet == NULL) return 0;
@@ -29,7 +25,6 @@ int depiler(Pile *p)
     p->taille--;
     return numero;
 }
-
 void pile_vider(Pile *p)
 {
     while (depiler(p) != 0) { }
