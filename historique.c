@@ -46,11 +46,9 @@ int afficher_historique(char *matricule)
 {
     int n = 0;
     double total = 0;
-
     for (int i = 0; i < nb_histo; i++) {
         Stationnement *s = &historique[i];
         char entree[20], sortie[20];
-
         if (matricule != NULL && comparer_matricule(s->matricule, matricule) != 0)
             continue;
         dh_texte(s->entree, entree);
