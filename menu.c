@@ -12,7 +12,6 @@
 #include "stats.h"
 #include "dateheure.h"
 #include "couleurs.h"
-
 void afficher_menu(void)
 {
     char date[20];
@@ -21,7 +20,6 @@ void afficher_menu(void)
     if (taux >= 85) couleur_taux = ROUGE;
     else if (taux >= 60) couleur_taux = JAUNE;
     dh_texte(maintenant(), date);
-
     printf("\n" CYAN "===== GESTION INTELLIGENTE D'UN PARKING =====" RESET "\n");
     printf("Date et heure : %s    Places occupees : %s%d/%d" RESET "\n",
            date, couleur_taux, total_occupees(), MAX_PLACES);
@@ -87,9 +85,7 @@ int saisir_matricule(char *matricule)
 int saisir_vehicule(Vehicule *v)
 {
     char nom[100];
-
     if (!saisir_matricule(v->matricule)) return 0;
-
     printf("Type : 1) Voiture  2) Moto  3) Camion\n");
     v->type = (TypeVehicule)(lire_entier("Votre choix : ", 1, 3) - 1);
     v->electrique = lire_oui_non("Vehicule electrique ? (o/n) : ");
@@ -111,7 +107,6 @@ void action_entree(void)
     else
         printf("Operation annulee.\n");
 }
-
 void action_sortie(void)
 {
     char mat[LONG_MAT];
@@ -121,13 +116,11 @@ void action_sortie(void)
     else
         printf("Operation annulee.\n");
 }
-
 void action_places(void)
 {
     printf("\n" CYAN "--- ETAT DES PLACES ---" RESET "\n");
     afficher_places();
 }
-
 void action_files(void)
 {
     printf("\n" CYAN "--- FILES D'ATTENTE ---" RESET "\n");
@@ -135,7 +128,6 @@ void action_files(void)
     afficher_file(&files[ELECTRIQUE], "File des electriques");
     afficher_file(&files[NORMALE], "File normale");
 }
-
 void action_registre(void)
 {
     printf("\n" CYAN "--- LISTE DES VEHICULES (tri par matricule) ---" RESET "\n");
@@ -146,7 +138,6 @@ void action_registre(void)
         printf("Total : %d vehicule(s)\n", abr_compter(racine));
     }
 }
-
 void action_recherche(void)
 {
     char mat[LONG_MAT];
@@ -164,19 +155,16 @@ void action_recherche(void)
     if (v->etat == EN_PARKING)
         printf("Il est a la place %d.\n", trouver_place(v->matricule));
 }
-
 void action_statistiques(void)
 {
     afficher_statistiques();
 }
-
 void action_historique(void)
 {
     printf("\n" CYAN "--- HISTORIQUE DES STATIONNEMENTS ---" RESET "\n");
     if (afficher_historique(NULL) == 0)
         printf("L'historique est vide.\n");
 }
-
 void action_historique_vehicule(void)
 {
     char mat[LONG_MAT];
@@ -188,7 +176,6 @@ void action_historique_vehicule(void)
     if (afficher_historique(mat) == 0)
         printf("Aucun stationnement termine pour ce vehicule.\n");
 }
-
 void action_annuler_attente(void)
 {
     char mat[LONG_MAT];
@@ -198,7 +185,6 @@ void action_annuler_attente(void)
     else
         printf("Operation annulee.\n");
 }
-
 void action_supprimer_registre(void)
 {
     char mat[LONG_MAT];
