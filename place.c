@@ -2,7 +2,6 @@
 #include <string.h>
 #include "place.h"
 #include "couleurs.h"
-
 void init_places(void)
 {
     for (int i = 0; i < MAX_PLACES; i++) {
@@ -32,7 +31,6 @@ int compter_occupees(int type)
         if ((int)places[i].type == type && places[i].etat == OCCUPEE) n++;
     return n;
 }
-
 int total_occupees(void)
 {
     return compter_occupees(NORMALE) + compter_occupees(HANDICAPE) + compter_occupees(ELECTRIQUE);
@@ -44,14 +42,12 @@ int trouver_place(char *matricule)
             return places[i].numero;
     return 0;
 }
-
 char lettre_type(int type)
 {
     if (type == HANDICAPE) return 'H';
     if (type == ELECTRIQUE) return 'E';
     return 'N';
 }
-
 char *nom_type_place(int type)
 {
     if (type == HANDICAPE) return "HANDICAPE";
